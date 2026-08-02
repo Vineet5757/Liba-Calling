@@ -1,0 +1,68 @@
+.landingContainer {
+  width: 100vw;
+  height: 100vh;
+  background-image: url('/background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+    color: white;
+}
+
+
+ .landingContainer nav {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;  
+  padding-inline: 1.2rem;
+  padding-block: 1.6rem;
+  
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+ }
+ .landingContainer nav h2 {
+  font-size: 1.8rem;
+  font-weight: 500;
+ }
+
+  .landingContainer nav .navlist {
+    display: flex;
+    gap: 2rem;
+    cursor: pointer;
+  }
+  .landingmaincontainer{
+    display: flex;
+    justify-content: space-between;
+    padding-inline: 3rem;
+    height: 80vh;
+    align-items: center;
+  
+  }
+
+  .landingmaincontainer > div:nth-child(1){
+    font-size:2rem;
+  }
+
+   .landingmaincontainer > div:nth-child(1) div[role="button"] {
+    background-color: #FF9839;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    width: fit-content;
+    margin-top: 1rem;
+    font-size: 1.5rem;
+  }
+   .landingmaincontainer > div:nth-child(1) div[role="button"] a {
+    text-decoration: none;
+    color: white;
+
+   }
+
+  .landingmaincontainer > div:nth-child(2) img {
+  height:70vh;
+  width:auto;
+  color: white;
+
+  }
+    
+  
