@@ -15,6 +15,7 @@ export const connectTOsocket = (server) => {
         },
     });
     io.on("connection", (socket) => {
+        console.log("a user connected: " + socket.id);
         socket.on("join", (path) => {
             if (connection[path] === undefined) {
                 connection[path] = [];
@@ -73,7 +74,7 @@ export const connectTOsocket = (server) => {
         socket.on("disconnect", () => {
             let difftime = Math.abs(new Date().toISOString() - timeOnline[socket.id]);
             let key;
-            for([key, value] of JSON.parse(JSON.stringify(Object.entries(connection)))) {
+            for (const [key, value] of Object.entries(connection)) {
               for (let a = 0; a < value.length; a++) {
                 if (value[a] === socket.id) {
                     connection[key].splice(a, 1);
@@ -94,4 +95,3 @@ export const connectTOsocket = (server) => {
 
     return io;
 };
-

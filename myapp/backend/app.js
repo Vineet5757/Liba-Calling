@@ -5,13 +5,11 @@ import { createServer } from "node:http";
 import cors from "cors";
 import { connectTOsocket } from './src/controllers/socketManager.js';
 import userRoutes from "./src/routes/user.routes.js";
-import { Server } from "socket.io";
 
 const port = process.env.PORT || 5000;
 const app = express();
 const httpServer = createServer(app);
 connectTOsocket(httpServer);
-const io = new Server(httpServer);
 
 app.set("port", port);
 
@@ -23,11 +21,6 @@ app.use("/api/v1/users",userRoutes);
 app.get('/', (req, res) => {
   res.send('Hello World!')
 })
-
-io.on('connection', (socket) => {
-  console.log('a user connected');
-});
-
 
 const start = async()=>{
   try {
@@ -43,4 +36,3 @@ const start = async()=>{
 }
 
 start();
-
