@@ -6,6 +6,8 @@ import Authentication from './pages/Authentication';
 import SignUp from './pages/SignUp';
 import { AuthProvider } from './contexts/authContext';
 import Videomeet from './pages/Videomeet';
+import HomeComponent from './pages/home';
+import History from './pages/History';
 
 export default function App() {
   return (
@@ -17,6 +19,9 @@ export default function App() {
             <Route path="/auth" element={<Authentication />} />
             <Route path="/signup" element={<SignUp />} />
             <Route path="/:url" element={<Videomeet />} />
+            <Route path="/home" element={<HomeComponent />} />
+            <Route path="/history" element={<History />} />
+
           </Routes>
         </AuthProvider>
       </Router>

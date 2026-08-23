@@ -1,68 +1,132 @@
-.landingContainer {
+.landingPageContainer {
   width: 100vw;
   height: 100vh;
-  background-image: url('/background.png');
-  background-size: cover;
-  background-position: center;
+  background: url("/public/background.png");
   background-repeat: no-repeat;
-    color: white;
+  background-size: cover;
+  color: white;
 }
 
-
- .landingContainer nav {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;  
+.landingPageContainer nav {
   padding-inline: 1.2rem;
   padding-block: 1.6rem;
-  
   display: flex;
   justify-content: space-between;
   align-items: center;
- }
- .landingContainer nav h2 {
+
+}
+
+.landingPageContainer nav h2 {
   font-size: 1.8rem;
   font-weight: 500;
- }
+}
 
-  .landingContainer nav .navlist {
-    display: flex;
-    gap: 2rem;
-    cursor: pointer;
-  }
-  .landingmaincontainer{
-    display: flex;
-    justify-content: space-between;
-    padding-inline: 3rem;
-    height: 80vh;
-    align-items: center;
-  
-  }
+.landingPageContainer nav .navlist {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  font-family: Arial, sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
 
-  .landingmaincontainer > div:nth-child(1){
-    font-size:2rem;
-  }
+.landingPageContainer nav .navlist p {
+  margin: 0;
+  padding: 0.55rem 0.35rem;
+  color: rgba(255, 255, 255, 0.82);
+  transition: color 180ms ease, transform 180ms ease;
+}
 
-   .landingmaincontainer > div:nth-child(1) div[role="button"] {
-    background-color: #FF9839;
-    color: white;
-    padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
-    cursor: pointer;
-    width: fit-content;
-    margin-top: 1rem;
-    font-size: 1.5rem;
-  }
-   .landingmaincontainer > div:nth-child(1) div[role="button"] a {
-    text-decoration: none;
-    color: white;
+.landingPageContainer nav .navlist p:hover {
+  color: #FF9839;
+  transform: translateY(-1px);
+}
 
-   }
+.landingPageContainer nav .navlist div[role='button'] {
+  padding: 0.05rem 0.85rem;
+  border-radius: 999px;
+  background: #D97500;
+  transition: background 180ms ease, transform 180ms ease;
+}
 
-  .landingmaincontainer > div:nth-child(2) img {
-  height:70vh;
-  width:auto;
+.landingPageContainer nav .navlist div[role='button'] p {
   color: white;
+  font-weight: 600;
+}
 
-  }
-    
-  
+.landingPageContainer nav .navlist div[role='button']:hover {
+  background: #FF9839;
+  transform: translateY(-1px);
+}
+
+.landingMainContainer {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 3rem;
+  height: 80vh;
+  align-items: center;
+}
+
+.landingMainContainer>div:nth-child(1) {
+  font-size: 2.2rem;
+}
+
+.landingMainContainer>div:nth-child(1) div[role='button'] {
+  background: #D97500;
+  width: fit-content;
+  padding: 1rem;
+  border-radius: 20px;
+  margin-top: 1.9rem;
+}
+
+.landingMainContainer>div:nth-child(1) div[role='button'] a {
+  text-decoration: none;
+  color: white;
+  font-size: 1.7rem;
+}
+
+.landingMainContainer>div:nth-child(2) img {
+  height: 70vh;
+  width: auto;
+}
+
+.navBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 20px;
+  text-align: center;
+
+}
+.meetContainer {
+  display: flex;
+  padding-inline: 20px;
+  height: 80vh;
+  gap: 10vw;
+  justify-content: center;
+}
+
+
+
+.leftPanel {
+  height: 100%;
+  display: flex;
+  align-items: center;
+
+}
+
+.rightPanel {
+  display: flex;
+  align-items: center;
+}
+
+.rightPanel > img {
+  width: 30vw;
+  height: auto;
+  border-radius: 20px;
+}

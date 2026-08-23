@@ -2,6 +2,7 @@ import User from "../models/user.js";
 import bcrypt from "bcrypt";
 import httpStatus from "http-status";
 import crypto from "crypto";
+import { meeting } from "../models/meeting.model.js";
 
 
 const register = async (req, res) => {
@@ -75,4 +76,46 @@ const login = async (req, res) => {
   }
 };
 
-export {login,register}
+const getUserHistory= async (req,res)=>{
+  try{
+    const token = req.headers.authorization?.replace("Bearer ", "");
+    const user = await User.findOne({ token });
+    if(!user){
+      return res.status(httpStatus.NOT_FOUND).json({message:"User not found"});
+    }
+
+    const meetings = await meeting.find({ user_id: user._id.toString() }).sort({ date: -1 });
+    return res.status(httpStatus.OK).json({ meetings });
+  }catch(error){
+    return res.status(httpStatus.INTERNAL_SERVER_ERROR).json({message:error.message});
+  }
+}
+
+const addToHistory = async (req, res) => {
+    try {
+        const token = req.headers.authorization?.replace("Bearer ", "");
+        const { meetingCode } = req.body;
+        const user = await User.findOne({ token });
+
+        if (!user) {
+            return res.status(httpStatus.NOT_FOUND).json({ message: "User not found" });
+        }
+        if (!meetingCode) {
+            return res.status(httpStatus.BAD_REQUEST).json({ message: "Meeting code is required" });
+        }
+
+        const newMeeting = new meeting({
+            user_id: user._id.toString(),
+            meetingCode
+        })
+
+        await newMeeting.save();
+
+        res.status(httpStatus.CREATED).json({ message: "Added code to history" })
+    } catch (e) {
+        res.status(httpStatus.INTERNAL_SERVER_ERROR).json({ message: e.message })
+    }
+}
+
+
+export {login,register,getUserHistory,addToHistory};

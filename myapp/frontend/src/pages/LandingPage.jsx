@@ -4,14 +4,14 @@ import '../App.css'
 
 export default function LandingPage() {
   return (
-    <div className='landingContainer'>
-      <nav>  <div className='navHeader'>
+    <div className='landingPageContainer'>
+      <nav>  <div className='nav'>
         <h2>LIBA calling </h2>
       </div>
       <div className="navlist">
-        <p>Join as guest</p>
-        <p>Register</p>
-        <div role="button"> 
+        <p onClick={() => {window.location.href = '/guest';}}>Join as guest</p>
+        <p onClick={() => {window.location.href = '/signup';}}>Register</p>
+        <div role="button" onClick={() => {window.location.href = '/auth';}}>
            <p>Login</p>
            </div>
 
@@ -24,7 +24,7 @@ export default function LandingPage() {
       </div>
       </nav>
 
-    <div className="landingmaincontainer">
+    <div className="landingMainContainer">
             <div>
               <h1>
                 <span style={{ color: "#FF9839" }}>Connect</span> with your Loved Ones.

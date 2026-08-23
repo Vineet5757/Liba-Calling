@@ -59,17 +59,17 @@ export default function VideoMeetComponent() {
 
     let [videos, setVideos] = useState([])
 
-    // TODO
-    // if(isChrome() === false) {
-
-
-    // }
+    const isChrome = () => {
+        const userAgent = navigator.userAgent;
+        return /Chrome|CriOS/.test(userAgent) && !/Edg|OPR|SamsungBrowser/.test(userAgent);
+    };
 
     useEffect(() => {
-        console.log("HELLO")
+        if (!isChrome()) {
+            window.alert("Please use Google Chrome for the best video meeting experience.");
+        }
         getPermissions();
-
-    })
+    }, [])
 
     let getDislayMedia = () => {
         if (screen) {
@@ -385,11 +385,11 @@ export default function VideoMeetComponent() {
 
     let handleVideo = () => {
         setVideo(!video);
-        // getUserMedia();
+        getUserMedia();
     }
     let handleAudio = () => {
         setAudio(!audio)
-        // getUserMedia();
+        getUserMedia();
     }
 
     useEffect(() => {
@@ -406,7 +406,7 @@ export default function VideoMeetComponent() {
             let tracks = localVideoref.current.srcObject.getTracks()
             tracks.forEach(track => track.stop())
         } catch (e) { }
-        window.location.href = "/"
+        window.location.href = "/home"
     }
 
     let openChat = () => {
@@ -437,7 +437,7 @@ export default function VideoMeetComponent() {
         socketRef.current.emit('chat-message', message, username)
         setMessage("");
 
-        // this.setState({ message: "", sender: username })
+        this.setState({ message: "", sender: username })
     }
 
     

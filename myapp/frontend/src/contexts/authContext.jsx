@@ -53,11 +53,38 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+    const getHistoryOfUser= async()=>{
+        try{
+          let request = await client.get("/get_all_activity",{headers: {"Authorization": `Bearer ${localStorage.getItem("token")}`}});
+          if(request.status===200){
+            return request.data.meetings;
+          }
+          return request.data.message || "Failed to fetch user history";
+        }
+        catch(error){
+            throw error;
+        }
+      }
+
+      const addToUserHistory = async (meetingCode) => {
+        try {
+          const request = await client.post("/add_to_activity", { meetingCode }, {headers: {"Authorization": `Bearer ${localStorage.getItem("token")}`}});
+          if (request.status === 200 || request.status === 201) {
+            return request.data.message || "Meeting code added to history";
+          }
+        }
+          catch (error) {
+            throw error;
+          }
+        };
+
   const data = {
     userData,
     setUserData,
     handleRegister,
     handleLogin,
+    getHistoryOfUser,
+    addToUserHistory,
   };
 
   return <authContext.Provider value={data}>{children}</authContext.Provider>;
